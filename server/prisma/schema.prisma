@@ -1,0 +1,95 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "rhel-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  donor
+  receiver
+  admin
+}
+
+enum FoodType {
+  cooked_meals
+  packaged_food
+  raw_ingredients
+  bakery_items
+  fruits_vegetables
+}
+
+enum Diet {
+  veg
+  non_veg
+}
+
+enum DonationStatus {
+  available
+  claimed
+  collected
+  expired
+  cancelled
+}
+
+model User {
+  id               Int        @id @default(autoincrement())
+  name             String
+  email            String     @unique
+  passwordHash     String     @map("password_hash")
+  role             Role
+  organisationName String     @map("organisation_name")
+  phone            String
+  city             String
+  area             String
+  address          String
+  isVerified       Boolean    @default(false) @map("is_verified")
+  isActive         Boolean    @default(true) @map("is_active")
+  createdAt        DateTime   @default(now()) @map("created_at")
+  donations        Donation[] @relation("DonorDonations")
+  claims           Claim[]    @relation("ReceiverClaims")
+
+  @@map("users")
+}
+
+model Donation {
+  id               Int            @id @default(autoincrement())
+  donorId          Int            @map("donor_id")
+  title            String
+  description      String
+  foodType         FoodType       @map("food_type")
+  diet             Diet
+  quantityServings Int            @map("quantity_servings")
+  pickupAddress    String         @map("pickup_address")
+  city             String
+  area             String
+  preparedAt       DateTime       @map("prepared_at")
+  pickupBy         DateTime       @map("pickup_by")
+  imageUrl         String?        @map("image_url")
+  status           DonationStatus @default(available)
+  createdAt        DateTime       @default(now()) @map("created_at")
+  donor            User           @relation("DonorDonations", fields: [donorId], references: [id], onDelete: Cascade)
+  claim            Claim?
+
+  @@index([city])
+  @@index([area])
+  @@index([status])
+  @@index([foodType])
+  @@index([pickupBy])
+  @@map("donations")
+}
+
+model Claim {
+  id          Int       @id @default(autoincrement())
+  donationId  Int       @unique @map("donation_id")
+  receiverId  Int       @map("receiver_id")
+  claimedAt   DateTime  @default(now()) @map("claimed_at")
+  collectedAt DateTime? @map("collected_at")
+  donation    Donation  @relation(fields: [donationId], references: [id], onDelete: Cascade)
+  receiver    User      @relation("ReceiverClaims", fields: [receiverId], references: [id], onDelete: Cascade)
+
+  @@map("claims")
+}
