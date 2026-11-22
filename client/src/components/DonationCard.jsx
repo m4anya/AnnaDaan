@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { getImageUrl } from "../api/client";
 import StatusBadge from "./StatusBadge";
 import VerifiedBadge from "./VerifiedBadge";
+import { ArrowRightIcon, ClockIcon, MapPinIcon, UtensilsIcon } from "./Icons";
 
 export const FOOD_TYPE_LABELS = {
   cooked_meals: "Cooked Meals",
@@ -11,6 +12,9 @@ export const FOOD_TYPE_LABELS = {
   bakery_items: "Bakery Items",
   fruits_vegetables: "Fruits and Vegetables"
 };
+
+const FALLBACK_IMAGE =
+  "https://media.istockphoto.com/id/1320781421/photo/assorted-of-indian-food-top-view.jpg?s=612x612&w=0&k=20&c=x1d2ceCwEGn2TdJlrOM1Pw7T9_88I2ZienqfMwwdjDQ=";
 
 export function formatTimeLeft(pickupBy) {
   const diffMs = new Date(pickupBy).getTime() - Date.now();
@@ -27,70 +31,92 @@ export function formatTimeLeft(pickupBy) {
   return minutes + "m left";
 }
 
+function isUrgent(pickupBy) {
+  const diffMs = new Date(pickupBy).getTime() - Date.now();
+  return diffMs > 0 && diffMs <= 3 * 60 * 60 * 1000;
+}
+
 export default function DonationCard({ donation }) {
+  const urgent = isUrgent(donation.pickupBy);
+  const isVeg = donation.diet === "veg";
+
   return (
-    <div className="bg-white rounded-2xl border border-harvest-200 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col">
-      <div className="h-44 bg-harvest-50 relative overflow-hidden">
-        {donation.imageUrl ? (
-          <img
-            src={getImageUrl(donation.imageUrl)}
-            alt={donation.title}
-            className="w-full h-full object-cover"
-          />
-        ) : (
-          <div className="w-full h-full flex items-center justify-center text-forest-700 font-semibold text-sm bg-forest-50">
-            No Photo Provided
+    <article className="group bg-white rounded-2xl border border-parchment-300 shadow-sm hover:shadow-xl hover:border-gold-400 transition-all duration-200 overflow-hidden flex flex-col">
+      <div className="h-48 bg-forest-50 relative overflow-hidden">
+        <img
+          src={donation.imageUrl ? getImageUrl(donation.imageUrl) : FALLBACK_IMAGE}
+          alt={donation.title}
+          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-espresso-900/55 via-transparent to-transparent" />
+
+        <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-1.5">
+            <StatusBadge status={donation.status} />
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/95 text-espresso-900 border border-parchment-300">
+              <span
+                className={
+                  "w-2 h-2 rounded-full " +
+                  (isVeg ? "bg-forest-600" : "bg-terracotta-600")
+                }
+              />
+              {isVeg ? "Veg" : "Non-Veg"}
+            </span>
           </div>
-        )}
-        <div className="absolute top-3 left-3 flex gap-2">
-          <StatusBadge status={donation.status} />
-          <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-white/95 text-forest-800 border border-forest-200">
-            {donation.diet === "veg" ? "Vegetarian" : "Non Vegetarian"}
+
+          {urgent && donation.status === "available" && (
+            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-terracotta-600 text-white shadow-sm">
+              Urgent
+            </span>
+          )}
+        </div>
+
+        <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-white text-xs font-semibold">
+          <span className="inline-flex items-center gap-1 bg-espresso-900/75 backdrop-blur-sm px-2.5 py-1 rounded-full">
+            <UtensilsIcon className="w-3.5 h-3.5 text-gold-300" />
+            {donation.quantityServings} meals
+          </span>
+          <span className="inline-flex items-center gap-1 bg-espresso-900/75 backdrop-blur-sm px-2.5 py-1 rounded-full">
+            <ClockIcon className="w-3.5 h-3.5 text-gold-300" />
+            {formatTimeLeft(donation.pickupBy)}
           </span>
         </div>
       </div>
 
       <div className="p-5 flex-1 flex flex-col">
-        <div className="flex items-start justify-between gap-2 mb-1">
-          <h3 className="text-lg font-bold text-forest-900 leading-snug">{donation.title}</h3>
+        <span className="text-[11px] font-bold uppercase tracking-wider text-gold-600 mb-1">
+          {FOOD_TYPE_LABELS[donation.foodType] || donation.foodType}
+        </span>
+
+        <h3 className="font-display text-lg font-bold text-forest-900 leading-snug mb-1.5">
+          {donation.title}
+        </h3>
+
+        <p className="text-sm text-espresso-700 line-clamp-2 mb-4 leading-relaxed">
+          {donation.description}
+        </p>
+
+        <div className="flex items-center gap-1.5 text-xs text-espresso-700 bg-forest-50 border border-forest-100 rounded-xl px-3 py-2 mb-4">
+          <MapPinIcon className="w-3.5 h-3.5 text-terracotta-600 shrink-0" />
+          <span className="font-medium truncate">{donation.area}, {donation.city}</span>
         </div>
 
-        <p className="text-sm text-stone-600 line-clamp-2 mb-3">{donation.description}</p>
-
-        <div className="grid grid-cols-2 gap-2 text-xs text-stone-700 bg-harvest-50/70 rounded-xl p-3 mb-4">
-          <div>
-            <span className="text-stone-500 block">Servings</span>
-            <span className="font-bold text-forest-800">{donation.quantityServings} meals</span>
-          </div>
-          <div>
-            <span className="text-stone-500 block">Time Left</span>
-            <span className="font-bold text-amber-800">{formatTimeLeft(donation.pickupBy)}</span>
-          </div>
-          <div>
-            <span className="text-stone-500 block">Category</span>
-            <span className="font-semibold">{FOOD_TYPE_LABELS[donation.foodType] || donation.foodType}</span>
-          </div>
-          <div>
-            <span className="text-stone-500 block">Location</span>
-            <span className="font-semibold">{donation.area}, {donation.city}</span>
-          </div>
-        </div>
-
-        <div className="mt-auto pt-3 border-t border-stone-100 flex items-center justify-between gap-2">
-          <div className="flex flex-col gap-1">
-            <span className="text-xs font-semibold text-stone-800">
+        <div className="mt-auto pt-3 border-t border-parchment-200 flex items-center justify-between gap-2">
+          <div className="flex flex-col gap-1 min-w-0">
+            <span className="text-xs font-bold text-espresso-900 truncate">
               {donation.donor ? donation.donor.organisationName : "Donor"}
             </span>
             {donation.donor && <VerifiedBadge isVerified={donation.donor.isVerified} />}
           </div>
           <Link
             to={"/donations/" + donation.id}
-            className="px-4 py-2 rounded-xl bg-forest-700 text-white text-sm font-semibold hover:bg-forest-800 transition"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-forest-800 text-gold-200 text-xs font-bold hover:bg-forest-900 transition shrink-0"
           >
-            View Details
+            <span>Details</span>
+            <ArrowRightIcon className="w-3.5 h-3.5" />
           </Link>
         </div>
       </div>
-    </div>
+    </article>
   );
 }

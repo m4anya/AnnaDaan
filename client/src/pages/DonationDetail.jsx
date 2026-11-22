@@ -6,6 +6,9 @@ import StatusBadge from "../components/StatusBadge";
 import VerifiedBadge from "../components/VerifiedBadge";
 import { FOOD_TYPE_LABELS, formatTimeLeft } from "../components/DonationCard";
 
+const FALLBACK_IMAGE =
+  "https://media.istockphoto.com/id/1320781421/photo/assorted-of-indian-food-top-view.jpg?s=612x612&w=0&k=20&c=x1d2ceCwEGn2TdJlrOM1Pw7T9_88I2ZienqfMwwdjDQ=";
+
 export default function DonationDetail() {
   const { id } = useParams();
   const { user } = useAuth();
@@ -41,88 +44,90 @@ export default function DonationDetail() {
   }
 
   if (loading) {
-    return <div className="max-w-4xl mx-auto px-4 py-12 text-stone-500">Loading donation details...</div>;
+    return <div className="max-w-4xl mx-auto px-4 py-12 text-espresso-700">Loading donation details...</div>;
   }
 
   if (!donation) {
-    return <div className="max-w-4xl mx-auto px-4 py-12 text-red-700">{error || "Donation not found."}</div>;
+    return <div className="max-w-4xl mx-auto px-4 py-12 text-terracotta-700">{error || "Donation not found."}</div>;
   }
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10">
       <button
         onClick={() => navigate(-1)}
-        className="text-sm font-semibold text-forest-700 hover:underline mb-4 inline-block"
+        className="text-sm font-bold text-forest-800 hover:text-terracotta-600 mb-4 inline-block transition"
       >
-        Back
+        &larr; Back
       </button>
 
       {error && (
-        <div className="mb-4 p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm">{error}</div>
+        <div className="mb-4 p-3 rounded-xl bg-terracotta-50 border border-terracotta-200 text-terracotta-700 text-sm">{error}</div>
       )}
 
-      <div className="bg-white rounded-3xl border border-harvest-200 overflow-hidden shadow-sm">
-        {donation.imageUrl && (
-          <div className="h-72 bg-harvest-50">
-            <img src={getImageUrl(donation.imageUrl)} alt={donation.title} className="w-full h-full object-cover" />
-          </div>
-        )}
+      <div className="bg-white rounded-3xl border border-parchment-300 overflow-hidden shadow-sm">
+        <div className="h-72 bg-parchment-200">
+          <img
+            src={donation.imageUrl ? getImageUrl(donation.imageUrl) : FALLBACK_IMAGE}
+            alt={donation.title}
+            className="w-full h-full object-cover"
+          />
+        </div>
 
         <div className="p-6 sm:p-8 space-y-6">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
               <div className="flex flex-wrap items-center gap-2 mb-2">
                 <StatusBadge status={donation.status} />
-                <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-harvest-100 text-amber-900">
+                <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-gold-100 text-gold-700 border border-gold-200">
                   {donation.diet === "veg" ? "Vegetarian" : "Non Vegetarian"}
                 </span>
-                <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-stone-100 text-stone-700">
+                <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-parchment-100 text-espresso-800 border border-parchment-300">
                   {FOOD_TYPE_LABELS[donation.foodType]}
                 </span>
               </div>
-              <h1 className="text-3xl font-extrabold text-forest-900">{donation.title}</h1>
+              <h1 className="font-display text-3xl font-bold text-forest-900">{donation.title}</h1>
             </div>
 
-            <div className="bg-harvest-50 border border-harvest-200 rounded-2xl px-4 py-3 text-right">
-              <p className="text-2xl font-extrabold text-forest-800">{donation.quantityServings}</p>
-              <p className="text-xs text-stone-600">Estimated Servings</p>
+            <div className="bg-gold-50 border border-gold-300 rounded-2xl px-5 py-3 text-right">
+              <p className="font-display text-2xl font-bold text-forest-900 tabular-nums">{donation.quantityServings}</p>
+              <p className="text-xs font-semibold text-gold-700">Estimated Servings</p>
             </div>
           </div>
 
-          <p className="text-stone-700 leading-relaxed">{donation.description}</p>
+          <p className="text-espresso-700 leading-relaxed">{donation.description}</p>
 
-          <div className="grid sm:grid-cols-3 gap-4 bg-forest-50/70 rounded-2xl p-4 text-sm">
+          <div className="grid sm:grid-cols-3 gap-4 bg-sage-50 border border-sage-200 rounded-2xl p-4 text-sm">
             <div>
-              <span className="text-xs text-stone-500 block">Prepared At</span>
+              <span className="text-xs text-espresso-700 block">Prepared At</span>
               <span className="font-semibold text-forest-900">{new Date(donation.preparedAt).toLocaleString()}</span>
             </div>
             <div>
-              <span className="text-xs text-stone-500 block">Pickup Deadline</span>
-              <span className="font-semibold text-amber-800">
+              <span className="text-xs text-espresso-700 block">Pickup Deadline</span>
+              <span className="font-semibold text-terracotta-700">
                 {new Date(donation.pickupBy).toLocaleString()} ({formatTimeLeft(donation.pickupBy)})
               </span>
             </div>
             <div>
-              <span className="text-xs text-stone-500 block">Locality</span>
+              <span className="text-xs text-espresso-700 block">Locality</span>
               <span className="font-semibold text-forest-900">{donation.area}, {donation.city}</span>
             </div>
           </div>
 
-          <div className="border-t border-stone-100 pt-5 flex flex-wrap items-center justify-between gap-4">
+          <div className="border-t border-parchment-200 pt-5 flex flex-wrap items-center justify-between gap-4">
             <div>
-              <p className="text-xs text-stone-500 uppercase font-semibold">Donated By</p>
+              <p className="text-xs text-espresso-700 uppercase font-bold tracking-wider">Donated By</p>
               <div className="flex items-center gap-2 mt-1">
                 <p className="font-bold text-forest-900">{donation.donor.organisationName}</p>
                 <VerifiedBadge isVerified={donation.donor.isVerified} />
               </div>
-              <p className="text-sm text-stone-600">{donation.donor.name}</p>
+              <p className="text-sm text-espresso-700">{donation.donor.name}</p>
             </div>
 
             {user.role === "receiver" && donation.status === "available" && (
               <button
                 onClick={handleClaim}
                 disabled={claiming}
-                className="px-6 py-3 rounded-xl bg-harvest-400 text-forest-900 font-extrabold hover:bg-harvest-500 transition shadow"
+                className="px-6 py-3 rounded-full bg-gold-400 text-forest-900 font-bold hover:bg-gold-300 transition shadow-sm border border-gold-500/40"
               >
                 {claiming ? "Locking Donation..." : "Claim This Donation"}
               </button>
@@ -130,14 +135,14 @@ export default function DonationDetail() {
           </div>
 
           {donation.pickupAddress && (
-            <div className="p-5 rounded-2xl bg-harvest-100 border border-harvest-200 space-y-1">
+            <div className="p-5 rounded-2xl bg-gold-100 border border-gold-300 space-y-1">
               <p className="text-sm font-bold text-forest-900">Unlocked Pickup Contact Details</p>
-              <p className="text-sm text-stone-800">Phone: {donation.donor.phone}</p>
-              <p className="text-sm text-stone-800">Pickup Address: {donation.pickupAddress}</p>
+              <p className="text-sm text-espresso-800">Phone: {donation.donor.phone}</p>
+              <p className="text-sm text-espresso-800">Pickup Address: {donation.pickupAddress}</p>
             </div>
           )}
 
-          <div className="p-5 rounded-2xl bg-stone-50 border border-stone-200 text-xs text-stone-700 space-y-1">
+          <div className="p-5 rounded-2xl bg-parchment-100 border border-parchment-300 text-xs text-espresso-700 space-y-1">
             <p className="font-bold text-forest-900 text-sm">Food Safety Reminder</p>
             <p>Check food aroma, container seal, and temperature before serving. Always collect before the pickup deadline.</p>
           </div>

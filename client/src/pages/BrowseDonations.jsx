@@ -42,6 +42,12 @@ export default function BrowseDonations() {
     }));
   }
 
+  function applyQuickPreset(patch) {
+    const next = { ...filters, ...patch };
+    setFilters(next);
+    loadDonations(next);
+  }
+
   function handleApply(e) {
     e.preventDefault();
     loadDonations(filters);
@@ -64,16 +70,67 @@ export default function BrowseDonations() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-8">
-      <div>
-        <h1 className="text-3xl font-extrabold text-forest-900">Browse Available Food</h1>
-        <p className="text-stone-600 text-sm mt-1">
-          Filter live surplus donations across Delhi NCR by area, category, diet, servings, and pickup urgency.
-        </p>
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <span className="text-xs font-bold uppercase tracking-wider text-gold-600">
+            Live Receiver Discovery
+          </span>
+          <h1 className="font-display text-3xl sm:text-4xl font-bold text-forest-900 mt-1">
+            Browse Available Food
+          </h1>
+          <p className="text-espresso-700 text-sm mt-1">
+            Filter live surplus donations across Delhi NCR by area, category, diet, servings, and pickup urgency.
+          </p>
+        </div>
+
+        <div className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={() => applyQuickPreset({ diet: filters.diet === "veg" ? "all" : "veg" })}
+            className={
+              "px-3.5 py-1.5 rounded-full text-xs font-bold border transition " +
+              (filters.diet === "veg"
+                ? "bg-forest-800 text-gold-100 border-forest-800"
+                : "bg-white text-espresso-800 border-parchment-300 hover:border-gold-400")
+            }
+          >
+            Vegetarian Only
+          </button>
+          <button
+            type="button"
+            onClick={() =>
+              applyQuickPreset({
+                maxHoursLeft: filters.maxHoursLeft === "3" ? "" : "3",
+                sortBy: "expiring"
+              })
+            }
+            className={
+              "px-3.5 py-1.5 rounded-full text-xs font-bold border transition " +
+              (filters.maxHoursLeft === "3"
+                ? "bg-terracotta-600 text-white border-terracotta-600"
+                : "bg-white text-espresso-800 border-parchment-300 hover:border-terracotta-500")
+            }
+          >
+            Expiring Within 3h
+          </button>
+          <button
+            type="button"
+            onClick={() => applyQuickPreset({ verifiedOnly: !filters.verifiedOnly })}
+            className={
+              "px-3.5 py-1.5 rounded-full text-xs font-bold border transition " +
+              (filters.verifiedOnly
+                ? "bg-gold-400 text-forest-900 border-gold-500"
+                : "bg-white text-espresso-800 border-parchment-300 hover:border-gold-400")
+            }
+          >
+            Verified Donors
+          </button>
+        </div>
       </div>
 
       <form
         onSubmit={handleApply}
-        className="bg-white rounded-3xl border border-harvest-200 p-5 sm:p-6 shadow-sm space-y-4"
+        className="bg-white rounded-3xl border border-parchment-300 p-5 sm:p-6 shadow-sm space-y-4"
       >
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <input
@@ -81,20 +138,20 @@ export default function BrowseDonations() {
             value={filters.city}
             onChange={handleChange}
             placeholder="City (New Delhi, Noida, Gurugram)"
-            className="rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm"
+            className="rounded-xl border border-parchment-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-gold-500"
           />
           <input
             name="area"
             value={filters.area}
             onChange={handleChange}
             placeholder="Area (Saket, Connaught Place)"
-            className="rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm"
+            className="rounded-xl border border-parchment-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-gold-500"
           />
           <select
             name="foodType"
             value={filters.foodType}
             onChange={handleChange}
-            className="rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm"
+            className="rounded-xl border border-parchment-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-gold-500"
           >
             <option value="all">All Food Types</option>
             <option value="cooked_meals">Cooked Meals</option>
@@ -107,7 +164,7 @@ export default function BrowseDonations() {
             name="diet"
             value={filters.diet}
             onChange={handleChange}
-            className="rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm"
+            className="rounded-xl border border-parchment-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-gold-500"
           >
             <option value="all">All Diets</option>
             <option value="veg">Vegetarian Only</option>
@@ -123,7 +180,7 @@ export default function BrowseDonations() {
             value={filters.minQuantity}
             onChange={handleChange}
             placeholder="Minimum Servings"
-            className="rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm"
+            className="rounded-xl border border-parchment-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-gold-500"
           />
           <input
             type="number"
@@ -132,19 +189,19 @@ export default function BrowseDonations() {
             value={filters.maxHoursLeft}
             onChange={handleChange}
             placeholder="Pickup Within (Hours)"
-            className="rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm"
+            className="rounded-xl border border-parchment-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-gold-500"
           />
           <select
             name="sortBy"
             value={filters.sortBy}
             onChange={handleChange}
-            className="rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm"
+            className="rounded-xl border border-parchment-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-gold-500"
           >
             <option value="newest">Sort: Newest First</option>
             <option value="expiring">Sort: Expiring Soonest</option>
             <option value="quantity">Sort: Largest Quantity</option>
           </select>
-          <label className="flex items-center gap-2 text-sm font-medium text-stone-700 cursor-pointer">
+          <label className="flex items-center gap-2 text-sm font-medium text-espresso-800 cursor-pointer">
             <input
               type="checkbox"
               name="verifiedOnly"
@@ -159,14 +216,14 @@ export default function BrowseDonations() {
         <div className="flex flex-wrap gap-3 pt-1">
           <button
             type="submit"
-            className="px-5 py-2.5 rounded-xl bg-forest-700 text-white text-sm font-bold hover:bg-forest-800 transition"
+            className="px-6 py-2.5 rounded-full bg-forest-800 text-gold-100 text-sm font-bold hover:bg-forest-900 transition border border-gold-500/30"
           >
             Apply Filters
           </button>
           <button
             type="button"
             onClick={handleReset}
-            className="px-5 py-2.5 rounded-xl bg-harvest-100 text-amber-900 text-sm font-semibold hover:bg-harvest-200 transition"
+            className="px-5 py-2.5 rounded-full bg-gold-100 text-gold-700 text-sm font-semibold hover:bg-gold-200 transition"
           >
             Reset
           </button>
@@ -174,10 +231,10 @@ export default function BrowseDonations() {
       </form>
 
       {loading ? (
-        <p className="text-stone-500">Searching available donations...</p>
+        <p className="text-espresso-700">Searching available donations...</p>
       ) : donations.length === 0 ? (
-        <div className="bg-white rounded-3xl border border-harvest-200 p-10 text-center">
-          <p className="text-stone-600">No available donations match these filters right now.</p>
+        <div className="bg-white rounded-3xl border border-parchment-300 p-10 text-center">
+          <p className="text-espresso-700">No available donations match these filters right now.</p>
         </div>
       ) : (
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
