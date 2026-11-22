@@ -1,20 +1,18 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "installCommand": "npm install --prefix server && npm install --prefix client",
-  "buildCommand": "npx --prefix server prisma generate && npm --prefix client run build",
-  "outputDirectory": "client/dist",
-  "rewrites": [
-    {
-      "source": "/api/(.*)",
-      "destination": "/api"
+  "services": {
+    "client": {
+      "root": "client/"
     },
-    {
-      "source": "/uploads/(.*)",
-      "destination": "/api"
-    },
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
+    "server": {
+      "root": "server/",
+      "entrypoint": "src/index.js",
+      "buildCommand": "npx prisma generate"
     }
+  },
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": { "service": "server" } },
+    { "source": "/uploads/(.*)", "destination": { "service": "server" } },
+    { "source": "/(.*)", "destination": { "service": "client" } }
   ]
 }
