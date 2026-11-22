@@ -5,6 +5,7 @@ import { useAuth } from "../context/AuthContext";
 import StatusBadge from "../components/StatusBadge";
 import VerifiedBadge from "../components/VerifiedBadge";
 import { FOOD_TYPE_LABELS, formatTimeLeft } from "../components/DonationCard";
+import { ExternalLinkIcon, MapPinIcon, NonVegIcon, PhoneIcon, VegIcon, WhatsAppIcon } from "../components/Icons";
 
 const FALLBACK_IMAGE =
   "https://media.istockphoto.com/id/1320781421/photo/assorted-of-indian-food-top-view.jpg?s=612x612&w=0&k=20&c=x1d2ceCwEGn2TdJlrOM1Pw7T9_88I2ZienqfMwwdjDQ=";
@@ -78,8 +79,13 @@ export default function DonationDetail() {
             <div>
               <div className="flex flex-wrap items-center gap-2 mb-2">
                 <StatusBadge status={donation.status} />
-                <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-gold-100 text-gold-700 border border-gold-200">
-                  {donation.diet === "veg" ? "Vegetarian" : "Non Vegetarian"}
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-white text-espresso-900 border border-parchment-300 shadow-sm">
+                  {donation.diet === "veg" ? (
+                    <VegIcon className="w-3.5 h-3.5 shrink-0" />
+                  ) : (
+                    <NonVegIcon className="w-3.5 h-3.5 shrink-0" />
+                  )}
+                  <span>{donation.diet === "veg" ? "Vegetarian" : "Non Vegetarian"}</span>
                 </span>
                 <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-parchment-100 text-espresso-800 border border-parchment-300">
                   {FOOD_TYPE_LABELS[donation.foodType]}
@@ -135,10 +141,60 @@ export default function DonationDetail() {
           </div>
 
           {donation.pickupAddress && (
-            <div className="p-5 rounded-2xl bg-gold-100 border border-gold-300 space-y-1">
-              <p className="text-sm font-bold text-forest-900">Unlocked Pickup Contact Details</p>
-              <p className="text-sm text-espresso-800">Phone: {donation.donor.phone}</p>
-              <p className="text-sm text-espresso-800">Pickup Address: {donation.pickupAddress}</p>
+            <div className="p-5 rounded-3xl bg-gold-50 border-2 border-gold-400/80 shadow-sm space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-gold-700">
+                    Live Pickup Handoff
+                  </span>
+                  <p className="text-base font-bold text-forest-900">Unlocked Donor Contact Details</p>
+                </div>
+                <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-gold-200 text-forest-900 border border-gold-400">
+                  Exclusive Lock Active
+                </span>
+              </div>
+
+              <div className="grid sm:grid-cols-2 gap-3 text-sm bg-white/80 backdrop-blur-sm rounded-2xl p-4 border border-gold-200">
+                <div>
+                  <span className="text-xs font-bold text-espresso-700 block uppercase tracking-wide">Donor Contact</span>
+                  <p className="font-bold text-forest-900 mt-0.5">{donation.donor.name}</p>
+                  <p className="text-espresso-800 text-xs mt-0.5 font-medium">{donation.donor.phone}</p>
+                </div>
+                <div>
+                  <span className="text-xs font-bold text-espresso-700 block uppercase tracking-wide">Pickup Location</span>
+                  <p className="font-semibold text-forest-900 mt-0.5">{donation.pickupAddress}</p>
+                  <p className="text-xs text-espresso-700">{donation.area}, {donation.city}</p>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2 pt-1">
+                <a
+                  href={`tel:${donation.donor.phone}`}
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-forest-800 text-gold-200 text-xs font-bold hover:bg-forest-900 transition shadow-sm"
+                >
+                  <PhoneIcon className="w-3.5 h-3.5" />
+                  <span>Call {donation.donor.phone}</span>
+                </a>
+                <a
+                  href={`https://wa.me/91${donation.donor.phone.replace(/\D/g, '')}?text=${encodeURIComponent(`Hi, this is regarding the surplus food pickup for "${donation.title}" on AnnaDaan.`)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-700 text-white text-xs font-bold hover:bg-emerald-800 transition shadow-sm"
+                >
+                  <WhatsAppIcon className="w-3.5 h-3.5" />
+                  <span>WhatsApp Donor</span>
+                </a>
+                <a
+                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(donation.pickupAddress + ", " + donation.area + ", " + donation.city)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white text-forest-900 border border-gold-400 text-xs font-bold hover:bg-gold-50 transition shadow-sm"
+                >
+                  <MapPinIcon className="w-3.5 h-3.5 text-terracotta-600" />
+                  <span>Open Directions</span>
+                  <ExternalLinkIcon className="w-3 h-3 text-gold-600" />
+                </a>
+              </div>
             </div>
           )}
 

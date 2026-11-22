@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { getImageUrl } from "../api/client";
 import StatusBadge from "./StatusBadge";
 import VerifiedBadge from "./VerifiedBadge";
-import { ArrowRightIcon, ClockIcon, MapPinIcon, UtensilsIcon } from "./Icons";
+import { ArrowRightIcon, ClockIcon, MapPinIcon, NonVegIcon, UtensilsIcon, VegIcon } from "./Icons";
 
 export const FOOD_TYPE_LABELS = {
   cooked_meals: "Cooked Meals",
@@ -53,20 +53,20 @@ export default function DonationCard({ donation }) {
         <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
           <div className="flex items-center gap-1.5">
             <StatusBadge status={donation.status} />
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/95 text-espresso-900 border border-parchment-300">
-              <span
-                className={
-                  "w-2 h-2 rounded-full " +
-                  (isVeg ? "bg-forest-600" : "bg-terracotta-600")
-                }
-              />
-              {isVeg ? "Veg" : "Non-Veg"}
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/95 text-espresso-900 border border-parchment-300 shadow-sm">
+              {isVeg ? (
+                <VegIcon className="w-3.5 h-3.5 shrink-0" />
+              ) : (
+                <NonVegIcon className="w-3.5 h-3.5 shrink-0" />
+              )}
+              <span>{isVeg ? "Veg" : "Non-Veg"}</span>
             </span>
           </div>
 
           {urgent && donation.status === "available" && (
-            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-terracotta-600 text-white shadow-sm">
-              Urgent
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-terracotta-600 text-white shadow-sm">
+              <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
+              <span>Urgent</span>
             </span>
           )}
         </div>

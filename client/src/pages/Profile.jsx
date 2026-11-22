@@ -32,7 +32,7 @@ export default function Profile() {
         body: JSON.stringify(form)
       });
       updateUser(res.user);
-      setMessage("Profile updated successfully.");
+      setMessage("Profile details saved successfully.");
     } catch (err) {
       setError(err.message);
     } finally {
@@ -41,23 +41,30 @@ export default function Profile() {
   }
 
   return (
-    <div className="max-w-2xl mx-auto px-4 py-10">
-      <div className="bg-white rounded-3xl border border-harvest-200 p-6 sm:p-8 shadow-sm">
-        <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+    <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10 space-y-6">
+      <div className="bg-white rounded-3xl border border-parchment-300 p-6 sm:p-8 shadow-sm">
+        <div className="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b border-parchment-200">
           <div>
-            <h1 className="text-2xl font-extrabold text-forest-900">Account Profile</h1>
-            <p className="text-sm text-stone-600">{user.email} ({user.role})</p>
+            <span className="text-xs font-bold uppercase tracking-wider text-gold-600">
+              Verified Organisation Profile
+            </span>
+            <h1 className="font-display text-2xl sm:text-3xl font-bold text-forest-900 mt-1">
+              Account Information
+            </h1>
+            <p className="text-xs text-espresso-700 mt-0.5">
+              {user.email} &bull; <span className="uppercase font-bold text-forest-800">{user.role}</span>
+            </p>
           </div>
           <VerifiedBadge isVerified={user.isVerified} />
         </div>
 
         {message && (
-          <div className="mb-4 p-3 rounded-xl bg-forest-50 border border-forest-200 text-forest-800 text-sm">
+          <div className="mb-4 p-3 rounded-2xl bg-forest-50 border border-forest-200 text-forest-800 text-xs font-semibold">
             {message}
           </div>
         )}
         {error && (
-          <div className="mb-4 p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm">
+          <div className="mb-4 p-3 rounded-2xl bg-terracotta-50 border border-terracotta-200 text-terracotta-700 text-xs font-semibold">
             {error}
           </div>
         )}
@@ -65,79 +72,93 @@ export default function Profile() {
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="grid sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-semibold text-stone-700 mb-1">Full Name</label>
+              <label className="block text-xs font-bold uppercase tracking-wider text-espresso-700 mb-1.5">
+                Contact Person Name
+              </label>
               <input
                 name="name"
                 required
                 value={form.name}
                 onChange={handleChange}
-                className="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm"
+                className="w-full rounded-xl border border-parchment-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-gold-500"
               />
             </div>
             <div>
-              <label className="block text-sm font-semibold text-stone-700 mb-1">Organisation Name</label>
+              <label className="block text-xs font-bold uppercase tracking-wider text-espresso-700 mb-1.5">
+                Organisation or Kitchen Name
+              </label>
               <input
                 name="organisationName"
                 required
                 value={form.organisationName}
                 onChange={handleChange}
-                className="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm"
+                className="w-full rounded-xl border border-parchment-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-gold-500"
               />
             </div>
           </div>
 
           <div className="grid sm:grid-cols-3 gap-4">
             <div>
-              <label className="block text-sm font-semibold text-stone-700 mb-1">Phone</label>
+              <label className="block text-xs font-bold uppercase tracking-wider text-espresso-700 mb-1.5">
+                Phone Number
+              </label>
               <input
                 name="phone"
                 required
                 value={form.phone}
                 onChange={handleChange}
-                className="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm"
+                className="w-full rounded-xl border border-parchment-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-gold-500"
               />
             </div>
             <div>
-              <label className="block text-sm font-semibold text-stone-700 mb-1">City</label>
+              <label className="block text-xs font-bold uppercase tracking-wider text-espresso-700 mb-1.5">
+                City
+              </label>
               <input
                 name="city"
                 required
                 value={form.city}
                 onChange={handleChange}
-                className="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm"
+                className="w-full rounded-xl border border-parchment-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-gold-500"
               />
             </div>
             <div>
-              <label className="block text-sm font-semibold text-stone-700 mb-1">Area</label>
+              <label className="block text-xs font-bold uppercase tracking-wider text-espresso-700 mb-1.5">
+                Area or Locality
+              </label>
               <input
                 name="area"
                 required
                 value={form.area}
                 onChange={handleChange}
-                className="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm"
+                className="w-full rounded-xl border border-parchment-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-gold-500"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-sm font-semibold text-stone-700 mb-1">Address</label>
+            <label className="block text-xs font-bold uppercase tracking-wider text-espresso-700 mb-1.5">
+              Registered Address
+            </label>
             <textarea
               name="address"
               required
               rows={2}
               value={form.address}
               onChange={handleChange}
-              className="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm"
+              className="w-full rounded-xl border border-parchment-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-gold-500"
             />
           </div>
 
-          <button
-            type="submit"
-            disabled={saving}
-            className="px-6 py-2.5 rounded-xl bg-forest-700 text-white font-bold hover:bg-forest-800 transition"
-          >
-            {saving ? "Saving..." : "Save Changes"}
-          </button>
+          <div className="pt-2">
+            <button
+              type="submit"
+              disabled={saving}
+              className="px-6 py-2.5 rounded-full bg-forest-800 text-gold-200 text-xs font-bold hover:bg-forest-900 transition shadow-sm border border-gold-400/40 disabled:opacity-60"
+            >
+              {saving ? "Saving Changes..." : "Save Profile Details"}
+            </button>
+          </div>
         </form>
       </div>
     </div>

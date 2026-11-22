@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { apiRequest } from "../api/client";
 import DonationCard from "../components/DonationCard";
+import { VegIcon } from "../components/Icons";
 
 export default function BrowseDonations() {
   const [donations, setDonations] = useState([]);
@@ -88,13 +89,14 @@ export default function BrowseDonations() {
             type="button"
             onClick={() => applyQuickPreset({ diet: filters.diet === "veg" ? "all" : "veg" })}
             className={
-              "px-3.5 py-1.5 rounded-full text-xs font-bold border transition " +
+              "inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold border transition " +
               (filters.diet === "veg"
                 ? "bg-forest-800 text-gold-100 border-forest-800"
                 : "bg-white text-espresso-800 border-parchment-300 hover:border-gold-400")
             }
           >
-            Vegetarian Only
+            <VegIcon className="w-3.5 h-3.5 shrink-0" />
+            <span>Vegetarian Only</span>
           </button>
           <button
             type="button"
