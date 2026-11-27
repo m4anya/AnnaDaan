@@ -3,9 +3,9 @@
 AnnaDaan is a surplus food donation and redistribution web platform built for the Open Source Technologies (BIT203) course at Indira Gandhi Delhi Technical University for Women (IT Section 1). It connects restaurants, caterers, hotels, bakeries, hostel messes, and households with verified NGOs, shelters, orphanages, and community kitchens across Delhi NCR so excess meals reach people before spoiling.
 
 ## Team Members
-
-* Anushka Singh Jaat (02001032025)
 * Maanya Upmanyu Bajpai (06501032025)
+* Anushka Singh Jaat (02001032025)
+
 
 ## Core Features
 
